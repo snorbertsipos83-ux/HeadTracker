@@ -1,0 +1,26 @@
+name: HeadTracker
+options:
+  bundleIdPrefix: com.norbert
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  HeadTracker:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Fejkövető
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UIRequiredDeviceCapabilities: [arkit]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSCameraUsageDescription: A fejed követéséhez kell a kamera.
+        NSLocalNetworkUsageDescription: A fej helyzetét a PC-nek küldi Wi-Fin.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.norbert.headtracker
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"

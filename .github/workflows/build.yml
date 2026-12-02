@@ -1,0 +1,38 @@
+name: IPA fordítása
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: XcodeGen telepítése
+        run: brew install xcodegen
+
+      - name: Xcode projekt létrehozása
+        run: xcodegen generate
+
+      - name: Fordítás (aláírás nélkül)
+        run: |
+          xcodebuild -project HeadTracker.xcodeproj -scheme HeadTracker \
+            -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: IPA csomagolása
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/HeadTracker.app Payload/
+          zip -qr HeadTracker.ipa Payload
+
+      - name: IPA feltöltése
+        uses: actions/upload-artifact@v4
+        with:
+          name: HeadTracker-ipa
+          path: HeadTracker.ipa
